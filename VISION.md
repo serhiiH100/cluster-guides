@@ -11,15 +11,9 @@ can share its node with other jobs.
 
 | Path | Quota | Properties |
 | --- | --- | --- |
-| `/home/$USER` | 10 GB | Persistent, backed up |
-| `/scratch/user/$USER` (`$SCRATCH`) | 1 TB | Temporary, not backed up |
-| `/scratch/project/<account>` | Set per project | Shared by the project's members, not backed up; named after the Slurm account |
-
-Scratch is where run outputs, datasets and checkpoints live. VISION calls it
-temporary because it has no backup, but documents no purge policy: files stay
-until someone deletes them. Do not copy results to `/home` or anywhere else to
-preserve them, since the 10 GB home quota is for code and configuration. If a
-result needs a copy off the cluster, ask the user.
+| `/home/$USER` | 10 GB | Backed up; configs only |
+| `/scratch/user/$USER` (`$SCRATCH`) | 1 TB | Primary workspace; files stay until deleted (not backed up) |
+| `/scratch/project/<account>` | Set per project | Shared by project members, named after the Slurm account; files stay until deleted (not backed up) |
 
 The login message shows usage and limits for each quota, including file counts;
 `df` does not show personal quotas. Slurm keeps a copy of the batch script from
