@@ -67,7 +67,7 @@ user's score, and `my-fairshare` shows the full calculation.
   all running jobs and 970 GPU hours in total. At that total, or 6 months after
   the project starts, FairShare drops to 0 and new jobs are refused.
 - **Tier Two** projects use the four QoS levels above, with at most 240 GPUs
-  per job.
+  per job and no limit on total GPU hours.
 - **Tier Three** projects also get the `heroic` QoS once approved, with at most
   720 GPUs per job. Heroic jobs run right after a maintenance window.
 - `--time` is required, with a maximum of 48 hours for every QoS. `--account`
