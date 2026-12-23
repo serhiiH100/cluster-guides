@@ -63,6 +63,16 @@ user's score, and `my-fairshare` shows the full calculation.
 | `low` | FairShare decays more slowly |
 | `scavenger` | Lowest initial priority; FairShare decays slowest |
 
+The limits depend on the project's tier. If you do not know it, look at the QoS
+levels of the user's accounts:
+
+```bash
+sacctmgr -nP show assoc user="$USER" format=Account,QOS
+```
+
+`startup` alone means Tier One, and `standard` means Tier Two or Three. Without
+`heroic`, plan with the limits of Tier Two.
+
 - **Tier One** projects use only the `startup` QoS, with at most 40 GPUs across
   all running jobs and 970 GPU hours in total. At that total, or 6 months after
   the project starts, FairShare drops to 0 and new jobs are refused.
@@ -71,9 +81,7 @@ user's score, and `my-fairshare` shows the full calculation.
 - **Tier Three** projects also get the `heroic` QoS once approved, with at most
   720 GPUs per job. Heroic jobs run right after a maintenance window.
 - `--time` is required, with a maximum of 48 hours for every QoS. `--account`
-  is required for users in more than one project;
-  `sacctmgr -nP show assoc user=$USER format=Account,QOS` lists a user's
-  accounts and QoS levels.
+  is required for users in more than one project.
 - A job gets 14 CPUs per GPU and 8,292 MB per CPU unless it requests
   otherwise. The site's flag table writes `--mem-per-cpu` as `--mempercpu`.
 - Maintenance starts on the second Tuesday of each month at 09:00 CT and, by
